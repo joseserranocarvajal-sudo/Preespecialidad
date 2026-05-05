@@ -1,0 +1,71 @@
+Crear un registro
+
+db.clientes.insertOne({
+   nombre: "Carlos",
+   apellido: "Martinez",
+   telefono: "7890-1234",
+   direccion: "San Salvador",
+   cantidad_libros_leidos: 8,
+   estado_civil: "Soltero"
+})
+
+
+Crear varios registros
+db.clientes.insertMany([
+   {
+      nombre: "Ana",
+      apellido: "Lopez",
+      telefono: "7654-3210",
+      direccion: "Santa Ana",
+      cantidad_libros_leidos: 5,
+      estado_civil: "Casada"
+   },
+   {
+      nombre: "Luis",
+      apellido: "Hernandez",
+      telefono: "7001-2233",
+      direccion: "Sonsonate",
+      cantidad_libros_leidos: 12,
+      estado_civil: "Soltero"
+   }
+])
+
+
+Mostrar todos los registros
+db.clientes.find() 
+
+Mostrar registros ordenados
+db.clientes.find().pretty()
+
+Buscar por nombre
+db.clientes.find({nombre: "Carlos"})
+
+Buscar clientes casados
+db.clientes.find({estado_civil: "Casada"})
+
+Buscar clientes con más de 5 libros leídos
+db.clientes.find({cantidad_libros_leidos: {$gt: 5}}
+
+
+Actualizar teléfono de Carlos
+db.clientes.updateOne(
+   {nombre: "Carlos"},
+   {$set: {telefono: "7777-8888"}}
+)
+Actualizar cantidad de libros leídos
+db.clientes.updateOne(
+   {nombre: "Ana"},
+   {$set: {cantidad_libros_leidos: 10}}
+)
+Actualizar varios registros
+
+Cambiar todos los solteros a estado “Disponible”:
+
+db.clientes.updateMany(
+   {estado_civil: "Soltero"},
+   {$set: {estado_civil: "Disponible"}}
+)
+
+
+
+
